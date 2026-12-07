@@ -1,4 +1,4 @@
-// Generates the report nameplates (site/brand/nameplates/*.svg and index.json): the subject word
+// Generates the report nameplates (site/brand/nameplates/*.svg and index.json): the site name
 // from site/site.ts (in the accent) and the Chinese title, set solid in Noto Sans SC Black
 // (SIL OFL 1.1) as SVG paths, so the nameplate is one static logotype on every system. The Latin
 // capitals are scaled to stand as tall as the Chinese glyphs, both centred on one line, and the spacing
@@ -27,7 +27,7 @@ function gap(a: string, b: string): number {
   return H * 0.085;
 }
 
-const S = SITE.subject;
+const S = SITE.name;
 const NAMEPLATES: Record<string, Array<{ text: string; accent: boolean }>> = {
   daily: [
     { text: S, accent: true },
