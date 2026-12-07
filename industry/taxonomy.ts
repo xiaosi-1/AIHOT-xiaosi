@@ -36,7 +36,7 @@ export const ITEM_TYPES = ["model_release", "product_launch", "tool_or_prompt", 
 // ── 标签词表 ────────────────────────────────────────────────────────────────────────────
 
 /** 每篇资料的第一个标签必须是这些“分类标签”之一。 */
-export const CATEGORY_TAGS = ["方法论", "实践案例", "创新玩法", "其他"] as const;
+export const CATEGORY_TAGS = ["方法论", "实践案例", "创新玩法", "模型发布", "产品更新", "行业动态", "论文/研究", "教程/实践", "大佬观点", "其他"] as const;
 
 /** 可选的场景、实施阶段和技术标签。只有原文明示时才标试点或上线。 */
 export const TOPIC_TAGS = [

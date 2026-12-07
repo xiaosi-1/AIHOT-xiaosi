@@ -78,6 +78,13 @@ const PAGES: Array<{ path: string; ready: (page: Page, width: number) => Promise
   {
     path: "/",
     ready: async (page: Page, width: number) => {
+      const builders = page.locator('main a[href="/topics/ai-builder#builders"]');
+      if (width < 700) {
+        await expect(builders).toBeInViewport();
+        await expect(builders).toHaveAccessibleName("AI Builder 博主");
+      } else {
+        await expect(builders).toBeHidden();
+      }
       // Desktop opens the group in place; phones open it in a sheet.
       if (width < 700) return expect(page.getByRole("link", { name: "代表文章", exact: true })).toBeVisible();
       await page.getByRole("button", { name: "另外 1 家也报道了" }).filter({ visible: true }).click();

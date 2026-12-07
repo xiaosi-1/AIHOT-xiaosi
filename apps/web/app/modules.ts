@@ -119,7 +119,7 @@ export interface WebModule {
   /** Phone tab bar: tabs before 我的. */
   tabs?: Tab[];
   /** The 我的 page: rows ahead of the engine's tools. */
-  tools?: Array<{ to: string; label: Text; icon: ReactNode }>;
+  tools?: Array<{ to: string; label: Text; icon: ReactNode; featuredOnPhone?: boolean }>;
   /** Parts of every public page (root.tsx); the admin has its own chrome and gets none of them. */
   root?: {
     /** An inline script in <head>, after the theme's: it runs before the page paints. */

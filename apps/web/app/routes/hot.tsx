@@ -4,7 +4,7 @@ import { IntentLink } from "../components/ui/IntentLink";
 import type { HotEntryView, HotResponse } from "@aihot/contracts/site";
 import { beijingDate } from "@aihot/contracts/time";
 import { shortAddresses } from "@aihot/contracts/addresses";
-import { SEO_TITLES, SITE, subjectAfter, withSubject } from "@aihot/site";
+import { SEO_TITLES, SITE } from "@aihot/site";
 import { ENGLISH } from "@aihot/contracts/english";
 import { cachedPage, loadOr404, pagePathname } from "../lib/api.server";
 import { pageReuse } from "../lib/page-reuse";
@@ -42,22 +42,22 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
   // A search result answers "what is hot today" with the three events the page leads with, dated by the ranking.
   const lead = hot?.computedAt && entries.length
     ? t(
-        `${subjectAfter(monthDay(beijingDate(hot.computedAt)), "热点")}：${entries.slice(0, 3).map((e) => e.story.title).join("；")}。`,
-        `Trending in ${SITE.subject} on ${monthDay(beijingDate(hot.computedAt), undefined, "en")}: ${entries.slice(0, 3).map((e) => e.story.title).join("; ")}.`,
+        `${monthDay(beijingDate(hot.computedAt))} ${SITE.hotTitle}：${entries.slice(0, 3).map((e) => e.story.title).join("；")}。`,
+        `Trending on ${monthDay(beijingDate(hot.computedAt), undefined, "en")}: ${entries.slice(0, 3).map((e) => e.story.title).join("; ")}.`,
       )
     : "";
   return pageMeta({
     locale,
     title,
     description: t(
-      `${lead}${subjectAfter("过去 48 小时", "圈")}讨论最多的 10 个事件：热度、走势，以及都有谁在报道。`,
-      `${lead && `${lead} `}The 10 most-discussed ${SITE.subject} stories of the last 48 hours, with their heat, trend and who is covering them.`,
+      `${lead}过去 48 小时，按独立来源的讨论热度追踪${SITE.hotScope}。`,
+      `${lead && `${lead} `}AI stories discussed by independent sources in the last 48 hours, ranked by heat.`,
     ),
     path: "/hot",
     image: "/og/pages/hot.png",
     jsonLd: [
       ...(entries.length ? [archiveLd("/hot", title, entries.map((e) => ({ path: `/story/${e.story.publicId}`, name: e.story.title })), locale)] : []),
-      breadcrumbLd([{ name: SITE.name, path: "/" }, { name: t(withSubject("热点榜"), `Trending in ${SITE.subject}`), path: "/hot" }], locale),
+      breadcrumbLd([{ name: SITE.name, path: "/" }, { name: t(SITE.hotTitle, "Trending in AI"), path: "/hot" }], locale),
     ],
   });
 }
@@ -311,11 +311,11 @@ export default function HotPage() {
             <span className="live-dot" aria-hidden="true" />
             {t("实时热度", "Live")}
           </div>
-          <h1 data-page-title="" className="text-ui-title-5 font-bold leading-[1.25] tracking-[-0.01em] text-ink lg:mt-1.5 lg:text-ui-title-2 lg:leading-[1.3]">{t(withSubject("热点榜"), `Trending in ${SITE.subject}`)}</h1>
+          <h1 data-page-title="" className="text-ui-title-5 font-bold leading-[1.25] tracking-[-0.01em] text-ink lg:mt-1.5 lg:text-ui-title-2 lg:leading-[1.3]">{t(SITE.hotTitle, "Trending in AI")}</h1>
           <p className="mt-1 text-ui-caption-lg leading-relaxed text-ink-4 lg:mt-1.5 lg:text-ui-label-lg lg:text-ink-3">
             {t(
-              <>过去 {hot.windowHours}{` 小时，${withSubject("圈")}讨论最多的 `}{hot.entries.length || 10} 件事</>,
-              <>The {hot.entries.length || 10} most-discussed {SITE.subject} {(hot.entries.length || 10) === 1 ? "story" : "stories"} of the last {hot.windowHours} hours</>,
+              <>过去 {hot.windowHours} 小时 · {SITE.hotScope}{lead && ` · ${hot.entries.length} 件事上榜`}</>,
+              <>Last {hot.windowHours} hours · Models, products, industry, research, tutorials and opinion{lead && ` · ${hot.entries.length} ranked`}</>,
             )}
             {hot.computedAt && (
               <span className="lg:hidden">
@@ -334,7 +334,12 @@ export default function HotPage() {
 
       {!lead ? (
         <div className="card rounded-sheet">
-          <EmptyState title={t("暂时没有热点", "Nothing trending right now")}>{t("还没有足够多来源共同讨论的事件。", "No story is being discussed by enough sources yet.")}</EmptyState>
+          <EmptyState
+            title={hot.computedAt ? t("本期暂无事件上榜", "No events have qualified yet") : t("正在生成首期热点榜", "The first ranking is being prepared")}
+            action={<IntentLink to="/" className="font-semibold text-accent hover:underline">{t("看最新精选", "Browse top picks")}</IntentLink>}
+          >
+            {t("同一事件需在观察期内获得至少两个独立来源讨论，其中至少一家提供公开报道。", "Each event needs two independent participants in the window, including one with a publicly listed report.")}
+          </EmptyState>
         </div>
       ) : (
         <>
