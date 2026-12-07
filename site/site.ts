@@ -23,14 +23,14 @@ export const EDITION_WHEN = {
 
 export const SITE = {
   /** 站名：导航、页面标题、分享图、RSS、MCP、后台都用它。 */
-  name: "AI应用",
+  name: "小四HOT",
   /**
    * 行业词：拼进默认说法里，比如“AI 日报”“AI 动态”。
    * 改成“法律”“HR”“黄金”之类，页面上就会变成“法律日报”“法律动态”。
    */
   subject: "AI应用",
   /** 首页的完整标题（浏览器标签、搜索结果）。 */
-  homeTitle: "AI应用 · 企业落地方法、实践案例与创新玩法",
+  homeTitle: "小四HOT · 企业 AI 落地方法、实践案例与创新玩法",
   /** 主题目录页（/topics）的标题。 */
   topicsTitle: "企业 AI 应用主题 · 方法、案例与工作场景",
   /** 反馈表单输入框里的示例。 */
@@ -46,7 +46,7 @@ export const SITE = {
   /** 一行小字：分享图、海报下方。 */
   tagline: "读懂企业怎么用 AI",
   /** 搜索引擎读到的关键词（首页结构化数据）。 */
-  keywords: ["企业 AI 应用", "AI 落地方法论", "企业 AI 案例", "AI 工作流", "AI应用日报"] as string[],
+  keywords: ["小四HOT", "企业 AI 应用", "AI 落地方法论", "企业 AI 案例", "AI 工作流", "AI应用日报"] as string[],
   /**
    * 搜索引擎站长平台的网站验证（选填）：meta 名 → 平台给的验证码，放在首页的 head 里。
    * 比如 "baidu-site-verification": "codeva-…"、"msvalidate.01": "…"。验证通过后也要留着，平台会定期复查。
@@ -84,7 +84,7 @@ export const SITE = {
   poweredBy: { name: "AIHOT", url: "https://aihot.news" } as { name: string; url: string } | null,
   /** 结构化数据里的网站运营者（搜索引擎用）。 */
   organization: {
-    name: "AI应用",
+    name: "小四HOT",
     /** 创始人（选填）。 */
     founder: null as Founder | null,
   },

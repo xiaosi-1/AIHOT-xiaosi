@@ -1,5 +1,5 @@
 // The report nameplates (site/brand/nameplates/, made by scripts/nameplates.ts from the pack's
-// subject word). Each logotype is cached on its own; the two paths take the theme's ink and accent.
+// site name). Each logotype is cached on its own; the two paths take the theme's ink and accent.
 import daily from "@aihot/site/brand/nameplates/daily.svg?url&no-inline";
 import weekly from "@aihot/site/brand/nameplates/weekly.svg?url&no-inline";
 import monthly from "@aihot/site/brand/nameplates/monthly.svg?url&no-inline";
@@ -21,9 +21,9 @@ const NAMEPLATES = {
  * the Chinese logotype's: its capitals stand CAPS tall in a HEIGHT-tall box.
  */
 const ENGLISH_PLATES: Record<keyof typeof NAMEPLATES, Array<{ text: string; accent: boolean }>> = {
-  daily: [{ text: SITE.subject, accent: true }, { text: "DAILY", accent: false }],
-  weekly: [{ text: SITE.subject, accent: true }, { text: "WEEKLY", accent: false }],
-  monthly: [{ text: SITE.subject, accent: true }, { text: "MONTHLY", accent: false }],
+  daily: [{ text: SITE.name, accent: true }, { text: "DAILY", accent: false }],
+  weekly: [{ text: SITE.name, accent: true }, { text: "WEEKLY", accent: false }],
+  monthly: [{ text: SITE.name, accent: true }, { text: "MONTHLY", accent: false }],
   archive: [{ text: "DAILY", accent: false }, { text: "ARCHIVE", accent: true }],
 };
 const HEIGHT = 244;
