@@ -31,6 +31,7 @@ export const TAG_EN: Record<string, string> = {
   "教学培训": "Learning and training",
   "工作流自动化": "Workflow automation",
   "开源/仓库": "Open source",
+  "AI Builder": "AI Builder",
   "开源": "Open source",
   "美团": "Meituan",
 };
@@ -55,6 +56,7 @@ export const TOPIC_EN: Record<string, { name: string; definition: string }> = {
   "human-review": { name: "Human oversight", definition: "Where people review outputs, approve actions and take over." },
   "agent": { name: "Agents & automation", definition: "Agents that act on work inputs and produce results people can verify." },
   "open-source": { name: "Open-source workflows", definition: "Working methods with code, templates or runnable examples." },
+  "ai-builder": { name: "AI builder field notes", definition: "First-hand accounts in Chinese and English of building products or work tools with AI, testing them and acting on feedback." },
   "methods": { name: "Methods", definition: "Frameworks and evidence for choosing, evaluating and organizing AI work." },
   "cases": { name: "Case studies", definition: "Pilots, deployments, expansions and lessons from unsuccessful trials." },
   "workflows": { name: "Workflow experiments", definition: "Practical experiments with inputs, actions, outputs and review steps." },
