@@ -53,8 +53,21 @@ export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
   智能体: "Agent", 检索增强生成: "RAG", 开源: "开源/仓库", "open-source": "开源/仓库",
 };
 
-/** 卡片上的短标签。 */
-export const TAG_DISPLAY: Readonly<Record<string, string | null>> = { "开源/仓库": "开源", "其他": null };
+/** 卡片上的短标签。旧文章里已有的标签沿用原来的显示名。 */
+export const TAG_DISPLAY: Readonly<Record<string, string | null>> = {
+  "开源/仓库": "开源",
+  "其他": null,
+  "论文/研究": "论文",
+  "教程/实践": "教程",
+  "现象/趋势": "趋势",
+  "评测/基准": "评测",
+  "安全/对齐": "安全",
+  "政策/监管": "政策",
+  "数据/训练": "数据与训练",
+  "部署/工程": "工程部署",
+  "MCP/工具调用": "MCP 与工具调用",
+  "非AI/通用工具": null,
+};
 
 // ── 公司与主体 ──────────────────────────────────────────────────────────────────────────
 
