@@ -83,6 +83,8 @@ test("query permutations share a handler while duplicate, unknown and cursor par
 });
 
 test("narrow invalidation affects only matching active misses, whose followers share one retry", async (t) => {
+  const now = Date.now();
+  t.mock.method(Date, "now", () => now);
   const app = Fastify();
   const cache = attachOriginCache(app, { listenDb: false });
   t.after(() => app.close());

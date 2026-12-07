@@ -4,7 +4,7 @@
 // it is a subject of, but not those that only mention it — among several subject companies, its name must
 // appear in the Chinese or the original title. Lists and counts read the selected set one report per
 // fact, as v1 and RSS do.
-import type { CategoryKey } from "@aihot/contracts/taxonomy";
+import { isCategoryKey, type CategoryKey } from "@aihot/contracts/taxonomy";
 import type {
   Brand, TopicGroup, TopicGroupKey, TopicLink, TopicPage, TopicSummary, TopicsResponse,
 } from "@aihot/contracts/site";
@@ -184,7 +184,7 @@ interface SeatRow {
   tags: string[];
   score: number | null;
   first_party: boolean;
-  category: CategoryKey | null;
+  category: string | null;
   fact_id: number | null;
   fact_subject: string | null;
   fact_action: string | null;
@@ -228,7 +228,7 @@ async function readSeats(now: Date, ids?: string[], topics: Topic[] = TOPICS): P
     ORDER BY seats.at DESC, seats.id DESC`;
   return rows.map((r) => ({
     id: r.id, revision: r.revision, at: r.at, released: r.released, title: r.title, topics: matchTopicSlugs({ title: r.title, originalTitle: r.original_title, tags: r.tags }, topics),
-    score: r.score, firstParty: r.first_party, category: r.category, factId: r.fact_id, story: r.story,
+    score: r.score, firstParty: r.first_party, category: isCategoryKey(r.category) ? r.category : null, factId: r.fact_id, story: r.story,
     originalTitle: r.original_title, publishedAt: r.published_at, factPublishedAt: r.fact_published_at, tags: r.tags,
     factSubject: r.fact_subject, factAction: r.fact_action, factOccurredAt: r.fact_occurred_at, scope: r.scope,
   }));

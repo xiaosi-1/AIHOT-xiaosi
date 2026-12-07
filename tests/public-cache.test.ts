@@ -20,6 +20,7 @@ before(async () => {
     VALUES(${T},'Cache example','rss','T1','editorial',true,true)`;
   id = (await upsertMaterial({ sourceId:T, url:`https://example.com/${T}`,title:'公开缓存示例',
     bodyText:'允许公开的正文。'.repeat(50),bodyStatus:'ok',via:'fetch',publishedAt:minuteAgo,discoveredAt:minuteAgo })).articleId;
+  // Previously published entries keep their stored category even after the site replaces its categories.
   await sql`INSERT INTO analyses(article_id,input_revision,origin,relevance,category,title_zh,summary_zh,score,selected)
     VALUES(${id},1,'rule','pass','ai-models','公开缓存示例','公开缓存摘要',90,true)`;
   await publishArticle(id,{releasedAt:minuteAgo});
@@ -32,6 +33,12 @@ before(async () => {
   }
 });
 after(async()=>{await app.close();await stopBoss();await closeDb();});
+
+test('a published item in a retired category remains readable without a category badge', async () => {
+  const detail = await app.inject({ method: 'GET', url: `/api/site/items/${id}` });
+  assert.equal(detail.statusCode, 200);
+  assert.equal(detail.json().category, null);
+});
 
 test('mutable content never authorizes a reader to reuse stale data beyond the withdrawal window',async(t)=>{
   const paths = ['/api/v1/agent','/openapi-v1.json','/api/v1/items','/api/v1/dailies','/api/v1/dailies/2099-10-04',

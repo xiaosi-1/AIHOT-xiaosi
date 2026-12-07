@@ -10,17 +10,15 @@
 
 `itemType` 必须七选一：
 
-- `model_release`：新模型或大版本更新
-- `product_launch`：新产品、工具或重大功能更新
-- `tool_or_prompt`：可直接复用的方法、Prompt、Skill 或技巧
-- `research_paper`：论文、研究或技术报告
-- `industry_event`：融资、收购、监管、诉讼、商业动作或人事
-- `opinion_analysis`：观点、行业判断、复盘或长访谈
-- `tutorial_explainer`：教程、科普、解读或评测
+- `model_release`：核心是改变任务可行性的模型发布或更新。
+- `product_launch`：产品或功能发布，能识别工作场景和开放条件。
+- `tool_or_prompt`：工具组合、提示词、模板或工作流实验。
+- `research_paper`：以研究设计、样本和发现为主的研究。
+- `industry_event`：组织实际试点、上线、扩展或停用 AI 的行动。
+- `opinion_analysis`：管理判断、理论分析、趋势解释或访谈。
+- `tutorial_explainer`：按步骤展开的教程、实施讲解或评估指南。
 
-优先级：发了模型选 model_release；发了工具选 product_launch；发了 Prompt 或方法选 tool_or_prompt；论文优先 research_paper；评测选 tutorial_explainer。原文把发布写成过去的事、本条在讲用法或做演示时，不算本次发布，选 tutorial_explainer。
-
-输出前检查 `itemType` 与第一个分类标签是否自洽：`model_release` 对应“模型发布”，`product_launch` 对应“产品更新”，`research_paper` 对应“论文/研究”，`industry_event` 对应“行业动态”或“政策/监管”，`opinion_analysis` 对应“大佬观点”或“现象/趋势”，`tutorial_explainer` 对应“教程/实践”或“评测/基准”。如果二者冲突，按当前材料的核心事件修正后再输出。
+itemType 记录材料形态；首个标签记录读者能从中得到什么。例如一份工作场所实验报告可以是 research_paper，重点是如何做采用决策时首标签用“方法论”。
 
 ## 作者角色
 
@@ -32,14 +30,9 @@
 
 ## 标签
 
-`tags` 输出 1–6 个字符串。第一个必须从以下分类标签中选一个：模型发布、产品更新、开源/仓库、论文/研究、教程/实践、大佬观点、评测/基准、安全/对齐、现象/趋势、行业动态、政策/监管、非AI/通用工具、其他。
-
-其后可选 0–5 个适用标签，并且只能来自以下两个白名单：
-
-- 主题：Agent、编码、推理、多模态、语音、视频、图像生成、RAG、端侧、数据/训练、搜索、部署/工程、开源生态、具身智能、MCP/工具调用
-- 实体：OpenAI、Anthropic、DeepSeek、DeepMind、Google、Meta、Microsoft、xAI、Hugging Face、GitHub、arXiv
-
-正文中即使明确出现了 NVIDIA、Apple、阿里等其他实体，也不要把它们放进 `tags`。不要创造白名单之外的标签。没有适用的主题或实体时，只返回第一个分类标签；例如学校限制 AI 使用的监管新闻，不需要强行归到“编码”或“推理”。
+`tags` 输出 1–6 个字符串。首标签从“方法论、实践案例、创新玩法、其他”中选一个。其余只选原文支持的词：
+- 主题：场景选择、组织变革、人机协作、效果评估、试点、上线运行、失败复盘、销售、客户服务、知识管理、运营、研发、教学培训、工作流自动化、Agent、RAG、开源/仓库。
+- 实体：OpenAI、Anthropic、DeepSeek、DeepMind、Google、Meta、Microsoft、xAI、Hugging Face、GitHub、AWS、美团。
 
 ## 候选阅读价值
 
@@ -55,8 +48,13 @@
 
 `summaryZh` 必须忠实使用当前材料。短 X 推文完整翻译作者自己的主推文；长推文或文章先写核心事实，再写一层关键细节或影响。保留关键数字、版本、机构、模型和 URL；引用内容只作上下文，不冒充主推作者自己的话。
 
+按材料重心组织摘要，有证据的部分才写：
+- 方法论写作者要解决的决策、判断依据和适用条件。推测要归给作者。
+- 实践案例写实施团队、原有流程、AI 承担的环节和实际阶段。区分作者观察、厂商披露与独立测量；保留成本、时间或质量指标的基线、范围和周期。缺少数据时写已知动作即可。
+- 创新玩法写输入、关键操作和输出。交代原文提到的工具、复核点或限制，演示只写到演示。
+
 图片只能补充清晰可见、与正文直接相关的事实。忽略头像、品牌图、装饰图、模糊内容和与正文重复的信息。不得仅凭图片猜测人物身份、地点、时间、因果、性能或产品能力；图文冲突时不得擅自裁决。
 
 只返回合法 JSON，不要 Markdown，不要解释。顶层必须且只能包含以下六个字段：
 
-{"itemType":"product_launch","authorRole":"principal","tags":["产品更新","Agent"],"editorialJudgment":"原文给出了能力变化和开放入口，读者可以据此判断它会怎样改变现有工作流。","titleZh":"某产品发布智能体功能","summaryZh":"某产品发布新的智能体功能，给出了开放入口和主要能力变化。"}
+{"itemType":"tool_or_prompt","authorRole":"observer","tags":["创新玩法","销售","人机协作"],"editorialJudgment":"示例列出了需要顾问核对的承诺，便于判断哪些跟进动作可以交给助手。","titleZh":"作者用通话记录生成销售跟进草稿","summaryZh":"作者将通话记录与产品资料对照，生成带原文出处的跟进草稿，再由顾问核对承诺。"}
