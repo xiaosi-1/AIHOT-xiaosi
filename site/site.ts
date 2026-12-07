@@ -29,6 +29,9 @@ export const SITE = {
    * 改成“法律”“HR”“黄金”之类，页面上就会变成“法律日报”“法律动态”。
    */
   subject: "AI应用",
+  /** 热点榜观察整个 AI 行业；精选使用本站的应用口味。 */
+  hotTitle: "AI 热点榜",
+  hotScope: "模型、产品、行业、论文、教程、观点",
   /** 首页的完整标题（浏览器标签、搜索结果）。 */
   homeTitle: "小四HOT · 企业 AI 落地方法、实践案例与创新玩法",
   /** 主题目录页（/topics）的标题。 */
@@ -346,7 +349,7 @@ function spokenTime(time: string): string {
  */
 export const SEO_TITLES = {
   /** 热点榜（/hot）。 */
-  hot: `${withSubject("热点榜")}：今日热门事件排行`,
+  hot: `${SITE.hotTitle} · 过去 48 小时的行业事件`,
   /** 全部动态（/all），不含搜索和筛选结果。 */
   all: `${subjectAfter("最新", "动态")}：实时更新`,
   /** Agent 接入页（/agent）。 */

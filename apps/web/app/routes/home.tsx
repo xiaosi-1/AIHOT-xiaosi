@@ -10,6 +10,9 @@ import { hotInNav } from "../components/shell/nav";
 import type { Screen } from "../components/shell/screens";
 import { Timeline } from "../features/feed/Timeline";
 import { HotTopics } from "../features/feed/HotTopics";
+import { IntentLink } from "../components/ui/IntentLink";
+import { IconChevronRight } from "../components/icons";
+import { webModules } from "../site-modules";
 import { ActiveFilters, CategoryTabs, FeedBar, SearchField, TagClear } from "../features/feed/Filters";
 import { apiIn, L, localeOf, localizePath, translator, useLocale, useT } from "../lib/i18n";
 
@@ -51,6 +54,13 @@ export default function Home() {
     <div className="pb-6">
       {/* Phones: the bar (精选 | 全部, filter, search), the filter in use, today's hot topics, the feed. */}
       <FeedBar base="/" category={filters.category} channel={filters.channel} />
+      {webModules().flatMap((m) => m.tools ?? []).filter((entry) => entry.featuredOnPhone).map((entry) => (
+        <IntentLink key={entry.to} to={entry.to} className="mb-3 flex min-h-11 items-center gap-2 rounded-panel border border-line-soft bg-surface px-3 font-semibold text-ink active:text-accent lg:hidden">
+          <span className="text-accent">{entry.icon}</span>
+          {t(entry.label)}
+          <IconChevronRight size={16} className="ml-auto text-ink-4" />
+        </IntentLink>
+      ))}
       <ActiveFilters base="/" category={filters.category} channel={filters.channel} tag={filters.tag} />
       <div className="lg:flex lg:items-center lg:gap-1.5">
         <h1 className="sr-only lg:not-sr-only lg:text-ui-heading-lg lg:font-semibold lg:leading-[1.3] lg:text-ink">
