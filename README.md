@@ -1,3 +1,17 @@
+# AI应用
+
+从企业一线的工作记录、研究和实操文章里，选出值得复用的 AI 应用经验。
+
+| 栏目 | 阅读重点 | 分类订阅 |
+| --- | --- | --- |
+| 方法论 | 选哪个场景试点，怎样分工，什么证据足以支持推广 | `/feed/category/methods.xml` |
+| 实践案例 | 哪个团队改了哪一步，试点、上线或停用后观察到什么 | `/feed/category/cases.xml` |
+| 创新玩法 | 准备什么输入，怎样操作，输出交给谁核对 | `/feed/category/workflows.xml` |
+
+新库从[信源清单](industry/sources.json)导入订阅。已有实例只补缺少的源，旧源可在后台暂停。站内默认提供中文摘要与原文链接。正式启用模型前，可按[精选标准](industry/prompts/selection-score.md)标注一批真实文章，用[校准指南](docs/selection.md)检查漏选和误选。
+
+## 上游框架说明
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">

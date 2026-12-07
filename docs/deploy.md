@@ -99,6 +99,12 @@ docker compose run --rm setup && docker compose up -d
 
 下面按时间从新到旧列出每次更新要注意的事。
 
+#### AI应用站切换到公开接口 5.0.0（2026 年 12 月 7 日）
+
+新站按方法论（`methods`）、实践案例（`cases`）、创新玩法（`workflows`）三个栏目发布。由示例站升级时，把 API 的 `category` 参数和分类 RSS 地址 `/feed/category/<key>.xml` 换成新栏目，在 MCP 客户端重新发现以 `aiapps_` 开头的工具。报告兼容字段 `metrics.modelsReleased` 现在显示为当期新增的一手实践案例数。
+
+新实例首次启动时导入八个公开订阅。已有实例运行 setup 后，在后台“信源”页暂停不再关注的旧订阅。已有文章和历期报告保留原有分类；文章需要改栏时可在后台更正。
+
 #### 界面文字中英文并排（2026 年 11 月 24 日）
 
 没有迁移，没有新的环境变量。网页的界面文字改成中英文写在一起（为英文版准备），中文页面显示不变。`site/site.ts` 新增 `ENGLISH`：英文版上站点自己写的文案，开源版写 `export const ENGLISH = null;`，网站只有中文版。自己维护 `site/site.ts` 的站，合并时加上这一行；不加的话构建会报找不到 `ENGLISH`。
