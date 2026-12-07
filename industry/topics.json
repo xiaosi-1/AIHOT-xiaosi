@@ -175,6 +175,13 @@
       "definition": "智能体如何读取业务输入、调用工具并交付可核对的结果。"
     },
     {
+      "slug": "ai-builder",
+      "name": "AI Builder 实录",
+      "group": "field",
+      "tags": ["AI Builder"],
+      "definition": "中英文作者亲述怎样用 AI 做产品或工作工具，怎样测试、听取反馈并修改。"
+    },
+    {
       "slug": "open-source",
       "name": "开源工具与工作流",
       "group": "field",
