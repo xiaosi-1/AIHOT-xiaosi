@@ -231,6 +231,13 @@ export async function readJsonList(source: SourceRow, opts: { force?: boolean } 
   let items = itemsPath ? getPath(data, itemsPath) : data;
   if (c.itemsObjectValues && items && typeof items === "object" && !Array.isArray(items)) items = Object.values(items);
   if (!Array.isArray(items)) throw new FetchError(notAnArray(data, items, itemsPath));
+  if (c.itemGroup) {
+    const { field, value, children } = c.itemGroup;
+    const group = items.find((entry) => getPath(entry, field) === value);
+    if (group === undefined) return { candidates: [], validator, notModified: false };
+    items = getPath(group, children);
+    if (!Array.isArray(items)) throw new FetchError(notAnArray(group, items, children));
+  }
 
   const out: Candidate[] = [];
   for (const item of items) {

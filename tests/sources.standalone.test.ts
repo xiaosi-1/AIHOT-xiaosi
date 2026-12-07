@@ -26,6 +26,11 @@ import { noiseFiltered } from "@aihot/backend/sources/filters";
 const source = (config: Record<string, unknown>) => ({ id: "test-list", config }) as never;
 
 const pages: Record<string, () => string> = {
+  "/author-groups.json": () => JSON.stringify({ accounts: [
+    { handle: "bob", posts: [{ title: "Other author", url: "https://example.org/bob/1" }] },
+    { handle: "alice", posts: [{ title: "A demo", url: "https://example.org/alice/1" }] },
+    { handle: "broken", posts: {} },
+  ] }),
   // A news site's feed: a teaser that ends in "Read the full story", next to a post whose feed carries it whole.
   "/teaser.xml": () =>
     `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">` +
@@ -488,6 +493,17 @@ test("a time without a zone is read in the source's offset, in JSON lists and in
   assert.deepEqual(await list({ publishedAtUtcOffset: "+00:00" }), ["2026-09-30T17:43:58.000Z", "2026-09-30T17:43:58.000Z", "2026-09-30T22:43:58.000Z"]);
   const detail = async (offset?: string) => (await fetchDetail(`${site}/zoneless-post`, { id: "test-feed", config: { detail: { maxFetches: 20, publishedAtUtcOffset: offset } } } as never, { date: true, title: false, summary: false, body: false })).publishedAt?.toISOString();
   assert.deepEqual([await detail(), await detail("+00:00")], ["2026-09-30T09:43:58.000Z", "2026-09-30T17:43:58.000Z"]);
+});
+
+test("a grouped feed follows the named author wherever the group appears and accepts a quiet day", async () => {
+  const forAuthor = (value: string) => fetchJsonList(source({
+    url: `${site}/author-groups.json`, itemsPath: "accounts",
+    itemGroup: { field: "handle", value, children: "posts" }, titlePaths: ["title"], urlTemplate: "{raw:url}",
+  }));
+  assert.deepEqual((await forAuthor("alice")).map((p) => p.url), ["https://example.org/alice/1"]);
+  assert.deepEqual(await forAuthor("absent"), []);
+  await assert.rejects(forAuthor("broken"), /array/);
+  assert.deepEqual(unsupportedConfig("json_list", { itemGroup: { field: "handle", value: "alice" } }), ["itemGroup"]);
 });
 
 test("posts embedded in a flight payload keep their own arrays and brackets inside strings", async () => {

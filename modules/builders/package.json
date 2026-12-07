@@ -1,0 +1,9 @@
+{
+  "name": "@aihot/builders",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./server": "./server.ts",
+    "./web": "./web.tsx"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "$comment": "企业 AI 应用的起始订阅。已有信源由后台管理；新配置只补充缺少的条目。",
+  "$comment": "小四HOT 的中英文订阅与 AI Builder 信源。已有配置由后台管理，启动时只补充缺少的条目。",
   "sources": [
     {
       "id": "rss-meituan-tech",
@@ -165,6 +165,372 @@
       "tags": [
         "创新玩法",
         "中文"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "builder-zarazhangrui",
+      "name": "张 Zara · 开源项目",
+      "kind": "json_list",
+      "config": {
+        "url": "https://api.github.com/users/zarazhangrui/repos?type=owner&sort=created&direction=desc&per_page=30",
+        "mode": "json_api",
+        "requireBoolean": {
+          "path": "fork",
+          "equals": false
+        },
+        "titlePaths": [
+          "name"
+        ],
+        "summaryPaths": [
+          "description"
+        ],
+        "authorPaths": [
+          "owner.login"
+        ],
+        "publishedAtPath": "created_at",
+        "externalIdPath": "id",
+        "urlTemplate": "{raw:html_url}",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "AI Builder",
+        "双语",
+        "开源项目"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "builder-vista8",
+      "name": "向阳乔木 · 博客",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://blog.qiaomu.ai/feed.xml",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "AI Builder",
+        "中文",
+        "个人工作流"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "builder-op7418",
+      "name": "歸藏 · 作品与文章",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.guizang.ai/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "AI Builder",
+        "中文",
+        "产品设计"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "builder-lijigang",
+      "name": "李继刚 · 开源项目",
+      "kind": "json_list",
+      "config": {
+        "url": "https://api.github.com/users/lijigang/repos?type=owner&sort=created&direction=desc&per_page=30",
+        "mode": "json_api",
+        "requireBoolean": {
+          "path": "fork",
+          "equals": false
+        },
+        "titlePaths": [
+          "name"
+        ],
+        "summaryPaths": [
+          "description"
+        ],
+        "authorPaths": [
+          "owner.login"
+        ],
+        "publishedAtPath": "created_at",
+        "externalIdPath": "id",
+        "urlTemplate": "{raw:html_url}",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "AI Builder",
+        "中文",
+        "方法论"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "builder-oran-ge",
+      "name": "橘子 · 橘座",
+      "kind": "json_list",
+      "config": {
+        "url": "https://www.xiaoyuzhoufm.com/podcast/6640bb10390b415a59a41773",
+        "mode": "html_json_key",
+        "jsonKey": "episodes",
+        "titlePaths": [
+          "title"
+        ],
+        "summaryPaths": [
+          "description"
+        ],
+        "publishedAtPath": "pubDate",
+        "externalIdPath": "eid",
+        "urlTemplate": "https://www.xiaoyuzhoufm.com/episode/{eid}",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "AI Builder",
+        "中文",
+        "产品复盘"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "builder-petergyang",
+      "name": "Peter Yang · Creator Economy",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://creatoreconomy.so/feed",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "AI Builder",
+        "英文",
+        "产品复盘"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "builder-trq212",
+      "name": "Thariq Shihipar · Writing",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.thariq.io/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "AI Builder",
+        "英文",
+        "工程实践"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "builder-sh-reya",
+      "name": "Shreya Shankar · Blog",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://www.sh-reya.com/rss.xml",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "AI Builder",
+        "英文",
+        "效果评估"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "builder-levelsio",
+      "name": "Pieter Levels · 开发记录",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "https://levels.io/rss/",
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "AI Builder",
+        "英文",
+        "独立开发"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "builder-x-zarazhangrui",
+      "name": "张 Zara · X",
+      "kind": "json_list",
+      "config": {
+        "url": "https://api.github.com/repos/zarazhangrui/follow-builders/contents/feed-x.json?ref=main",
+        "headers": {
+          "accept": "application/vnd.github.raw+json"
+        },
+        "mode": "json_api",
+        "itemsPath": "x",
+        "itemGroup": {
+          "field": "handle",
+          "value": "zarazhangrui",
+          "children": "tweets"
+        },
+        "titlePaths": [
+          "text"
+        ],
+        "summaryPaths": [
+          "text"
+        ],
+        "summaryIsBody": true,
+        "publishedAtPath": "createdAt",
+        "externalIdPath": "id",
+        "urlTemplate": "{raw:url}",
+        "allowUrlPrefixes": [
+          "https://x.com/zarazhangrui/status/"
+        ],
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "AI Builder",
+        "双语",
+        "X 原帖"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "builder-x-petergyang",
+      "name": "Peter Yang · X",
+      "kind": "json_list",
+      "config": {
+        "url": "https://api.github.com/repos/zarazhangrui/follow-builders/contents/feed-x.json?ref=main",
+        "headers": {
+          "accept": "application/vnd.github.raw+json"
+        },
+        "mode": "json_api",
+        "itemsPath": "x",
+        "itemGroup": {
+          "field": "handle",
+          "value": "petergyang",
+          "children": "tweets"
+        },
+        "titlePaths": [
+          "text"
+        ],
+        "summaryPaths": [
+          "text"
+        ],
+        "summaryIsBody": true,
+        "publishedAtPath": "createdAt",
+        "externalIdPath": "id",
+        "urlTemplate": "{raw:url}",
+        "allowUrlPrefixes": [
+          "https://x.com/petergyang/status/"
+        ],
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "AI Builder",
+        "英文",
+        "X 原帖"
+      ],
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "builder-x-trq212",
+      "name": "Thariq Shihipar · X",
+      "kind": "json_list",
+      "config": {
+        "url": "https://api.github.com/repos/zarazhangrui/follow-builders/contents/feed-x.json?ref=main",
+        "headers": {
+          "accept": "application/vnd.github.raw+json"
+        },
+        "mode": "json_api",
+        "itemsPath": "x",
+        "itemGroup": {
+          "field": "handle",
+          "value": "trq212",
+          "children": "tweets"
+        },
+        "titlePaths": [
+          "text"
+        ],
+        "summaryPaths": [
+          "text"
+        ],
+        "summaryIsBody": true,
+        "publishedAtPath": "createdAt",
+        "externalIdPath": "id",
+        "urlTemplate": "{raw:url}",
+        "allowUrlPrefixes": [
+          "https://x.com/trq212/status/"
+        ],
+        "_aihot": {
+          "initialBackfillLimit": 3
+        }
+      },
+      "tier": "T2",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "tags": [
+        "AI Builder",
+        "英文",
+        "X 原帖"
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
